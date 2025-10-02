@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpressVPN Landing Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1a1a1a;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            background: url('https://images.unsplash.com/photo-1601898532125-bb05b244b90e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHZwbnxlbnwwfHwwfHx8MA%3D%3D') no-repeat center/cover;
+            position: relative;
+        }
+
+        .header img {
+            width: 100px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .header .language {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .header .language a {
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #ffffff;
+            margin: 10px 0;
+        }
+
+        .header .btn {
+            background-color: #00a862;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .header .guarantee {
+            font-size: 0.9em;
+            color: #f0f0f0;
+            margin-top: 10px;
+        }
+
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5rem;
+            padding: 40px 20px;
+            text-align: center;
+            flex-wrap: wrap;
+            flex-direction: row;
+            /* Default to row for large screens */
+        }
+
+        .section img {
+            height: 12rem;
+            max-width: 100%;
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            font-size: 1em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .section .btn {
+            background-color: #00a862;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .safer-img img {
+            height: 20rem;
+            max-width: 100%;
+        }
+
+        .safer-div {
+            width: 25rem;
+            max-width: 100%;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .feature {
+            flex: 1 1 200px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .feature img {
+            width: 10rem;
+            height: 5rem;
+            max-width: 100%;
+        }
+
+        .footer {
+            background-color: #fff5e6;
+            text-align: center;
+            padding: 40px 20px;
+            color: #1a1a1a;
+        }
+
+        .footer h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .footer .map {
+            background: url('https://images.unsplash.com/photo-1650526087824-163941841b52?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8d29ybGQlMjBtYXB8ZW58MHx8MHx8fDA%3D') no-repeat center/contain;
+            height: 300px;
+            margin: 0 auto 20px;
+            max-width: 500px;
+        }
+
+        .footer .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer .stats div {
+            text-align: center;
+        }
+
+        .footer .stats .number {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .footer .stats .label {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .footer a {
+            color: #00a862;
+            text-decoration: none;
+            font-size: 1em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .header img {
+                width: 80px;
+            }
+
+            .section {
+                flex-direction: column;
+                /* Switch to column on small screens */
+                gap: 2rem;
+            }
+
+            .section img {
+                height: auto;
+            }
+
+            .safer-img img {
+                height: auto;
+            }
+
+            .safer-div {
+                width: 100%;
+            }
+
+            .feature {
+                flex: 1 1 100%;
+            }
+
+            .footer h2 {
+                font-size: 1.5em;
+            }
+
+            .footer .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer .map {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="data:image/png;base64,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"
+            alt="ExpressVPN Logo">
+        <div class="language"><a href="#">English ▼</a></div>
+        <h1>The VPN that just works</h1>
+        <p>Go further with the #1 trusted leader in VPN</p>
+        <button class="btn">Get ExpressVPN ➜</button>
+        <div class="guarantee">30-Day Money-Back Guarantee</div>
+    </div>
+    <div class="section">
+        <div>
+            <img src="images/SCR-20250915-lxrz.png" alt="">
+        </div>
+        <div>
+            <h2>Secure access, worldwide</h2>
+            <p>Connect reliably from anywhere, to anywhere. Our high-speed servers across 94 countries puts you in
+                control.
+            </p>
+            <button class="btn">Get ExpressVPN</button>
+        </div>
+    </div>
+    <div class="section">
+        <div class="safer-div">
+            <h2>One click to a safer internet</h2>
+            <p>Going online doesn’t have to mean losing control. Whether you’re shopping from your desktop or streaming
+                at a
+                café, keep your personal information more private and secure.</p>
+        </div>
+        <div class="safer-img">
+            <img src="images/SCR-20250915-lymm.png" alt="">
+        </div>
+    </div>
+    <div class="section">
+        <div>
+            <img style="border-radius: 1rem;"
+                src="https://media.istockphoto.com/id/2165190146/photo/asian-elderly-use-vpn-internet.webp?a=1&b=1&s=612x612&w=0&k=20&c=8SZgjiKneN-UgPrE0tJixQUStqMTk-zRpPx12ak0ZhE="
+                alt="">
+        </div>
+        <div>
+            <h2>Use ExpressVPN on every device</h2>
+            <p>Phones, tablet, router—use the same ExpressVPN subscription on all your devices.</p>
+            <div> <img style="height: 3rem; margin-bottom: 1rem;" src="images/SCR-20250915-meyc.png" alt="Device Icons">
+            </div>
+            <button class="btn">Get ExpressVPN</button>
+        </div>
+    </div>
+    <div class="section features">
+        <div class="feature">
+            <img src="images/SCR-20250915-meiu.png" alt="Lock Icon">
+            <h3>Stronger data protection</h3>
+            <p>Take charge of your privacy and security with best-in-class encryption.</p>
+        </div>
+        <div class="feature">
+            <img src="images/SCR-20250915-mehm.png" alt="Globe Icon">
+            <h3>Works seamlessly everywhere</h3>
+            <p>Experience the internet the way it’s meant to be. On the go, or on your couch.</p>
+        </div>
+        <div class="feature">
+            <img src="images/SCR-20250915-mekc.png" alt="Speed Icon">
+            <h3>Lightning quick connectivity</h3>
+            <p>Our VPN is built for speed, powered by next-generation technology.</p>
+        </div>
+    </div>
+    <div class="footer">
+        <h2>Ultra-fast servers around the globe</h2>
+        <div class="map"></div>
+        <div class="stats">
+            <div><span class="number">160</span><br><span class="label">locations</span></div>
+            <div><span class="number">94</span><br><span class="label">countries</span></div>
+            <div><span class="number">&infin;</span><br><span class="label">unlimited bandwidth</span></div>
+        </div>
+        <a href="#">See our full list of VPN server locations &gt;</a>
+    </div>
+</body>
+
+</html>
